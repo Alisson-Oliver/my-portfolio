@@ -179,7 +179,7 @@ dialog::backdrop{background:rgba(4,6,10,.6);backdrop-filter:blur(4px)}
 #lb{width:min(1500px,96vw);margin-top:4vh;background:none;border:0;box-shadow:none;cursor:zoom-out}#lb img{display:block;width:100%;max-height:90vh;object-fit:contain;border-radius:10px}
 @media (max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .w,.stage,.two,.end .w,.ovg{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.kb span{display:none}}
 @media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.mr,.dr{grid-template-columns:minmax(0,1fr)}.bar nav{order:3;width:100%;gap:4px 20px}.bar{padding-top:6px}.subnav{top:0;position:static}.rail li{grid-template-columns:22px minmax(0,1fr) 28px}.rail span{display:none}.stk>div{grid-template-columns:minmax(0,1fr)}.ev a{grid-template-columns:minmax(0,1fr)}.ev i{display:none}.tpb{min-height:0}.pn{grid-template-columns:1fr}.pn a+a{border-left:0;border-top:1px solid var(--line);padding-left:0;text-align:left}html{scroll-padding-top:20px}.top{position:static}}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-property:color,background-color,border-color,opacity!important;animation-duration:.01ms!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
 
 @media (max-width:1040px){.ix{grid-template-columns:minmax(0,1fr)}.ixp{display:none}.ir{padding-left:0}.ir:before{display:none}.ir .cv{display:block;grid-column:1/-1;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.ir{color:var(--ink);grid-template-columns:minmax(0,1fr)}.ir.act b{transform:none}.ir p,.ir .cx{color:var(--mute)}}
 
@@ -230,6 +230,25 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 .live{background:var(--cy)}
 .me{cursor:auto}
 
+/* refino de auditoria */
+/* sombras neutras no lugar do brilho roxo */
+:root{--glow:rgba(0,0,0,.55);--brand-d:#6d28d9}
+.tpw .tp{box-shadow:0 0 0 1px var(--line),0 40px 90px -30px rgba(0,0,0,.85)}
+.rail li.on .d{box-shadow:none}
+.nd.cur rect{filter:none}
+/* ponto de status sem pulsar */
+.live{animation:none;box-shadow:none}
+/* hover do botão principal escurece (texto branco 7:1) */
+.btn.pr:hover{background:var(--brand-d);border-color:var(--brand-d)}
+/* alvos de toque de 44px no celular */
+@media (max-width:768px),(pointer:coarse){
+  .fb,.tb,.tph .sp,.kb{min-height:44px}
+  .end .mail{display:inline-block;padding-block:12px;margin-top:14px}
+  .bar nav a{padding-block:12px}
+  .soc a,.lnk{display:inline-flex;align-items:center;min-height:44px}
+  .skip,.br{min-height:44px;display:inline-flex;align-items:center}
+}
+
 /* ---- motion (só com html.mo, ou seja, sem "reduzir movimento") ---- */
 :root{--ez:cubic-bezier(.2,.75,.15,1)}
 /* palavras dos títulos sobem de dentro de uma máscara */
@@ -267,13 +286,13 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 @media (min-width:1100px){.mo #metodo .mt:before{content:"";position:absolute;left:-28px;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(var(--brand-h),var(--cy));transform-origin:top;transform:scaleY(var(--mp,0))}}
 /* percurso: linha desenhada pela rolagem */
 .mo .trail path{stroke:var(--brand-h);stroke-dasharray:1;stroke-dashoffset:1}
-.mo .trail rect,.mo .trail text{opacity:.18;transition:opacity .5s ease}
+.mo .trail rect,.mo .trail text{opacity:.62;transition:opacity .5s ease}
 .mo .trail rect.lit,.mo .trail text.lit{opacity:1}
 /* frase final acende palavra por palavra */
 .hw{transition:opacity .25s linear}
-.mo .end h2 .hw{opacity:.22}
+.mo .end h2 .hw{opacity:.45}
 /* método: princípio acende quando a leitura chega */
-.mo #metodo .mr{opacity:calc(.4 + var(--on,1)*.6);transition:opacity .2s linear}
+.mo #metodo .mr{opacity:calc(.8 + var(--on,1)*.2);transition:opacity .2s linear}
 .mo #metodo .mr h3{color:color-mix(in srgb,var(--ink) calc(var(--on,1)*100%),var(--mute))}
 .mo .nums>div,.mo .pan,.mo .me,.mo #gal .gm,.mo .stage,.mo .end h2,.mo .dh{will-change:translate,scale}
 
@@ -530,7 +549,7 @@ function collect(){moScroll=[];const vh=()=>innerHeight;
   const tr=$(".trail");if(tr){const path=tr.querySelector("path"),rs=[...tr.querySelectorAll("rect")],ts=[...tr.querySelectorAll("text")],n=rs.length;
     moScroll.push(()=>{const r=tr.getBoundingClientRect();const p=clamp((vh()*.95-r.top)/(vh()*.42));path.style.strokeDashoffset=1-p;rs.forEach((el,i)=>{const on=p>=(90+i*820/(n-1)-30)/1000+.02;el.classList.toggle("lit",on);ts.slice(i*3,i*3+3).forEach(t=>t.classList.toggle("lit",on))})})}
   // frase final
-  const fin=$(".end h2");if(fin){const ws=[...fin.querySelectorAll(".hw")];moScroll.push(()=>{const r=fin.getBoundingClientRect();const p=clamp((vh()*.9-r.top)/(vh()*.4));const k=p*ws.length;ws.forEach((w,i)=>w.style.opacity=clamp(.16+(k-i+1)*.84,.16,1))})}
+  const fin=$(".end h2");if(fin){const ws=[...fin.querySelectorAll(".hw")];moScroll.push(()=>{const r=fin.getBoundingClientRect();const p=clamp((vh()*.9-r.top)/(vh()*.4));const k=p*ws.length;ws.forEach((w,i)=>w.style.opacity=clamp(.45+(k-i+1)*.55,.45,1))})}
   // método: cada princípio acende quando a leitura chega nele
   $$("#metodo .mr").forEach(m=>moScroll.push(()=>{const r=m.getBoundingClientRect();m.style.setProperty("--on",clamp((vh()*.78-r.top)/(r.height*.8)).toFixed(3))}));
   // números sobem em profundidades diferentes

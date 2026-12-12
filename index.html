@@ -230,6 +230,71 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 .live{background:var(--cy)}
 .me{cursor:auto}
 
+/* ---- motion (só com html.mo, ou seja, sem "reduzir movimento") ---- */
+:root{--ez:cubic-bezier(.2,.75,.15,1)}
+/* palavras dos títulos sobem de dentro de uma máscara */
+.mo .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.mo .wd>span{display:inline-block;transform:translate3d(0,112%,0) rotate(4deg);transform-origin:0 100%;transition:transform 1s var(--ez) calc(var(--i)*48ms)}
+.mo .vis .wd>span,.mo .vis.wd>span,.mo h2.vis .wd>span,.mo h1.vis .wd>span,.mo .hero.go h1 .wd>span{transform:none}
+.mo .hero h1 .wd>span{transition-delay:calc(var(--i)*70ms + 60ms)}
+/* blocos em cascata */
+.mo .rv{opacity:0;transform:translate3d(0,34px,0);transition:opacity .8s ease calc(var(--d,0)*75ms),transform 1s var(--ez) calc(var(--d,0)*75ms)}
+.mo .rv.l{transform:translate3d(-48px,0,0)}
+.mo .rv.vis{opacity:1;transform:none}
+/* cortina das imagens */
+.mo .rvc{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.25s var(--ez)}
+.mo .rvc.vis{clip-path:inset(0 0 0 0 round 18px)}
+.mo .ir .cv,.mo .me,.mo .ixv{overflow:hidden}
+.mo .ir .cv img,.mo .me img,.mo .ixv img{will-change:transform}
+/* abertura do hero */
+.mo .hero .ey,.mo .hero .lead,.mo .hero .soc,.mo .hero .cta{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s ease,transform 1s var(--ez)}
+.mo .hero.go .ey{transition-delay:.05s}.mo .hero.go .lead{transition-delay:.55s}.mo .hero.go .soc{transition-delay:.7s}.mo .hero.go .cta{transition-delay:.82s}
+.mo .hero.go .ey,.mo .hero.go .lead,.mo .hero.go .soc,.mo .hero.go .cta{opacity:1;transform:none}
+.mo .hero .tpw{opacity:0;transform:translate3d(0,60px,0) scale(.96);clip-path:inset(0 0 100% 0 round 22px);transition:opacity .6s ease .35s,transform 1.3s var(--ez) .35s,clip-path 1.3s var(--ez) .35s}
+.mo .hero.go .tpw{opacity:1;transform:none;clip-path:inset(-40px -40px -80px -40px round 22px)}
+.mo .hero canvas{opacity:0;transition:opacity 2s ease .4s}.mo .hero.go canvas{opacity:1}
+.mo .hero .w>.in,.mo .hero .tp,.mo .hero canvas{will-change:transform}
+/* rótulo // seção com cursor piscando enquanto digita */
+.mo .ey:not(.nl):not(.vis){opacity:0}
+.mo .ey.vis:not(.nl):after{content:"";width:.55em;height:1.05em;margin-left:2px;background:currentColor;animation:cur 1s steps(1) 3 forwards}
+@keyframes cur{50%{opacity:0}100%{opacity:0}}
+/* faixa de tecnologias que corre com a rolagem */
+.band{overflow:hidden;padding:clamp(28px,5vw,64px) 0;border-block:1px solid var(--line);display:grid;gap:6px;background:var(--bg)}
+.band p{display:flex;gap:.55em;white-space:nowrap;font:800 clamp(44px,8vw,128px)/1 var(--ui);letter-spacing:-.04em;width:max-content;margin-left:-10%}
+.band span{color:transparent;-webkit-text-stroke:1.5px #4a4466}
+.band span:after{content:"/";margin-left:.55em;-webkit-text-stroke:0;color:var(--line2);font-weight:300}
+.band span.f{color:var(--brand-h);-webkit-text-stroke:0}
+.band span.g{color:var(--cy);-webkit-text-stroke:0}
+.mo .band p{will-change:transform}
+/* método: linha que cresce ao lado dos princípios */
+#metodo .mt{position:relative}
+@media (min-width:1100px){.mo #metodo .mt:before{content:"";position:absolute;left:-28px;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(var(--brand-h),var(--cy));transform-origin:top;transform:scaleY(var(--mp,0))}}
+/* percurso: linha desenhada pela rolagem */
+.mo .trail path{stroke:var(--brand-h);stroke-dasharray:1;stroke-dashoffset:1}
+.mo .trail rect,.mo .trail text{opacity:.18;transition:opacity .5s ease}
+.mo .trail rect.lit,.mo .trail text.lit{opacity:1}
+/* frase final acende palavra por palavra */
+.hw{transition:opacity .25s linear}
+.mo .end h2 .hw{opacity:.16}
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer}
+#intro .ct,#intro .cb{position:absolute;left:0;right:0;height:50.5%;background:#07090d;transition:transform 1s var(--ez)}
+#intro .ct{top:0;border-bottom:1px solid rgba(124,58,237,.0)}#intro .cb{bottom:0}
+#intro.out .ct{transform:translate3d(0,-101%,0)}#intro.out .cb{transform:translate3d(0,101%,0)}
+#intro .ib{position:relative;display:grid;justify-items:center;gap:18px;transition:opacity .35s ease,transform .6s var(--ez)}
+#intro.out .ib{opacity:0;transform:scale(.9)}
+#intro svg{overflow:visible}
+#intro .s{fill:none;stroke:#8b5cf6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr .75s var(--ez) .1s forwards}
+#intro .x{fill:none;stroke:#b7f34a;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr .45s var(--ez) .6s forwards}
+#intro circle{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;stroke:#07090d;stroke-width:2.5}
+#intro .n0{fill:#b7f34a;animation-delay:.45s}#intro .n1{fill:#fff;animation-delay:.12s}#intro .n2{fill:#fff;animation-delay:.75s}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes pop{to{transform:scale(1)}}
+#intro p{white-space:nowrap;font:500 13px var(--mono);color:var(--mute);letter-spacing:.02em}#intro p b{color:var(--ink);font-weight:600}
+#intro .ibar{width:180px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+#intro .ibar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-h),var(--cy));transform-origin:left;transform:scaleX(var(--p,0))}
+html.intro{overflow:hidden}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+
 </style></head><body>
 <div class="pgb" aria-hidden="true"></div>
 <a class="skip" href="#app">Pular para o conteúdo</a>
@@ -339,6 +404,7 @@ function home(){const tc=techCount();const srt=Object.entries(tc).sort((a,b)=>b[
 return`<section class="hero"><canvas aria-hidden="true"></canvas><div class="w"><div class="in"><p class="ey nl"><i class="live"></i>Alisson Oliveira</p><h1>Construo sistemas seguros, auditáveis e bem documentados.</h1><p class="lead">Sou desenvolvedor full stack na Kempetro Engenharia, em Salvador. Faço APIs e sistemas web com React, Node.js e NestJS, e hoje também ajudo a planejar IA corporativa e governança de dados.</p><div class="soc"><a href="${GH}">GitHub${ic("ext",15)}</a><a href="${LI}">LinkedIn${ic("ext",15)}</a></div><div class="cta"><a class="btn pr" href="#sistemas">Ver sistemas${ic("down",18)}</a><a class="btn" href="#contato">Falar comigo</a></div></div>
 <div class="tpw"><div class="tp"><div class="tph" role="tablist" aria-label="Sistema em execução">${["cifra","truckinho","otto"].map((id,i)=>`<button class="tab" role="tab" aria-selected="${i==0}" data-h="${id}">${byId(id).name}</button>`).join("")}<button class="sp" id="hp" type="button">Pausar</button></div><div class="tpb" id="htr"></div><div class="tpf"><span>O caminho real de um pedido neste sistema</span><a class="lnk" id="hl" href="#p-cifra">Abrir arquitetura completa</a></div></div></div></div></section>
 <section class="sec" id="numeros"><div class="w"><p class="ey">// números</p><h2>Projetos pessoais, do zero ao uso</h2><p class="sub">Apps que eu desenhei, construí e uso, ou que alguém usa todo dia.</p><div class="nums"><div><b>${P.length}</b><span>projetos pessoais</span><a class="lnk" href="#sistemas">Ver projetos</a></div><div><b>${nt}</b><span>tecnologias usadas</span><a class="lnk" href="#percurso">Ver stack</a></div><div><b>${decs}</b><span>decisões técnicas registradas</span><a class="lnk" href="#metodo">Como eu trabalho</a></div></div><div class="techs"><h3>Tecnologias que mais uso nos projetos</h3><p>${srt.slice(0,12).map(t=>`<span>${t}</span>`).join("")}</p></div></div></section>
+<div class="band" aria-hidden="true">${[1,-1].map((d,k)=>`<p data-dir="${d}">${[0,1,2].map(()=>LAYERS.flatMap(l=>l[1]).filter(t=>tc[t]).filter((_,i)=>i%2==k).map((t,i)=>`<span class="${i%5==0?"f":i%7==3?"g":""}">${t}</span>`).join("")).join("")}</p>`).join("")}</div>
 <section class="sec" id="sistemas"><div class="w"><div class="sh"><div><p class="ey">// sistemas</p><h2>Projetos por dentro</h2><p class="sub">Cada projeto abre com as telas reais, a arquitetura interativa, o caminho de uma ação passo a passo e as decisões técnicas.</p></div><div class="flt" role="group" aria-label="Filtrar por tecnologia"><button class="fb" aria-pressed="${!filter}" data-f="">Todos</button>${top.map(t=>`<button class="fb" aria-pressed="${filter==t}" data-f="${t}">${t}</button>`).join("")}</div></div>
 <div class="ix"><div class="ixl" id="grid">${P.map(p=>`<a class="ir ${filter&&!uses(p,filter)?"off":""}" href="#p-${p.id}" data-id="${p.id}"><div class="cv">${(p.img||[])[0]?`<img src="${p.img[0]}" alt="" loading="lazy">`:mini(p)}</div><b style="view-transition-name:t-${p.id}">${p.name}</b><span class="cx">${p.ctx}</span><p>${p.tag}</p></a>`).join("")}</div><aside class="ixp" id="ixp" aria-hidden="true"></aside></div></div></section>
 <section class="sec" id="metodo"><div class="w"><p class="ey">// método</p><h2>Como eu trabalho</h2><p class="sub">Quatro princípios, cada um com a prova nos projetos.</p><div class="mt">${PRIN.map(r=>`<div class="mr"><div><h3>${ic(r[1],26)}${r[2]}</h3><p>${r[3]}</p></div><div class="ev">${r[4].map(e=>`<a href="#p-${e[0]}"><b>${byId(e[0]).name}</b><span>${e[1]}</span><i>ver projeto</i></a>`).join("")}</div></div>`).join("")}</div></div></section>
@@ -431,5 +497,77 @@ $$(".gt button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});const gi=$
 const rm=$("#grm");if(rm)rm.onclick=()=>{const j=k-fx.length;URL.revokeObjectURL(a[k].u);SH[p.id].splice(j,1);shSave(p.id);draw();toast("Tela removida")}};draw()}
 $("#lb").onclick=()=>$("#lb").close();
 render();shLoad().then(()=>{if(Object.keys(SH).length){view="";render()}});
+
+/* ---------- motion: abertura, revelações e parallax ---------- */
+const MO=!reduce;if(MO)document.documentElement.classList.add("mo");
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+let moIO=null,moScroll=[];
+
+function splitWords(el,cls="wd"){if(el.dataset.sp)return;el.dataset.sp=1;el.setAttribute("aria-label",el.textContent.trim());let i=0;
+const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType==3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const o=document.createElement("span");o.className=cls;o.setAttribute("aria-hidden","true");o.style.setProperty("--i",i++);const s=document.createElement("span");s.textContent=t;o.append(s);f.append(o)});c.replaceWith(f)}else if(c.nodeType==1&&c.tagName!="svg")walk(c)});walk(el);return i}
+
+function typeOut(el){const t=el.dataset.tx;let k=0;el.textContent="";const tick=()=>{el.textContent=t.slice(0,++k);if(k<t.length)setTimeout(tick,28)};tick()}
+function countUp(el){const n=+el.dataset.to,t0=performance.now();const f=now=>{const p=clamp((now-t0)/1300),e=1-Math.pow(1-p,4);el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+function show(el){if(el.classList.contains("vis"))return;el.classList.add("vis");
+  if(el.dataset.tx)typeOut(el);if(el.dataset.to)countUp(el);
+  if(el.classList.contains("rv"))setTimeout(()=>el.classList.remove("rv"),1400+(+el.style.getPropertyValue("--d")||0)*80)}
+
+function motion(){if(!MO)return;moIO&&moIO.disconnect();
+  moIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);moIO.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+  const watch=el=>moIO.observe(el);
+  // títulos: palavras sobem de dentro de uma máscara
+  $$("#app h2:not(.end h2), .dh h1").forEach(h=>{splitWords(h);watch(h)});
+  // rótulos // seção digitados
+  $$("#app .ey:not(.nl)").forEach(e=>{if(!e.dataset.tx)e.dataset.tx=e.textContent;watch(e)});
+  // números contam
+  $$(".nums b").forEach(b=>{if(!b.dataset.to){b.dataset.to=b.textContent;b.textContent="0"}watch(b)});
+  // blocos entram em cascata, cada grupo com o próprio ritmo
+  const groups=[[".sub"],[".nums>div"],[".techs span"],[".flt .fb"],[".ir","l"],[".mr"],[".ev a"],[".pan"],[".tb"],[".abt p"],[".end .cta",""],[".end .mail"],
+    [".dh .meta>*"],[".dh .tg"],[".blk .ovg>*"],[".decs>*"],[".lay>*"],[".chip"],[".pn a"]];
+  groups.forEach(([sel,v])=>{const byParent=new Map();$$("#app "+sel).forEach(el=>{if(el.closest(".hero"))return;const k=byParent.get(el.parentNode)||0;byParent.set(el.parentNode,k+1);el.classList.add("rv");v&&el.classList.add(v);el.style.setProperty("--d",Math.min(k,8));watch(el)})});
+  // foto e telas: cortina que abre
+  $$(".me, #gal .gm, .stage").forEach(el=>{el.classList.add("rvc");watch(el)});
+  // frase final: acende palavra por palavra conforme a rolagem
+  const fin=$(".end h2");if(fin)splitWords(fin,"hw");
+  // trilha do percurso
+  const tr=$(".trail path");if(tr)tr.setAttribute("pathLength","1");
+  hero();collect();onScroll()}
+
+function hero(){const h=$(".hero");if(!h)return;const w=h.querySelector("h1");splitWords(w);
+  const go=()=>h.classList.add("go");document.documentElement.classList.contains("intro")?addEventListener("intro:done",go,{once:true}):requestAnimationFrame(()=>requestAnimationFrame(go))}
+
+function collect(){moScroll=[];const vh=()=>innerHeight;
+  const h=$(".hero");if(h){const tx=$(".hero .w>.in"),tp=$(".hero .tp"),cv=$(".hero canvas");
+    moScroll.push(()=>{const p=clamp(scrollY/h.offsetHeight);tx.style.transform=`translate3d(0,${p*150}px,0)`;tx.style.opacity=1-p*1.3;tp&&(tp.style.transform=`translate3d(0,${p*70}px,0)`);cv&&(cv.style.transform=`translate3d(0,${p*260}px,0)`)})}
+  // imagens com parallax dentro da moldura
+  $$(".ir .cv img, .me img, .ixv img").forEach(im=>moScroll.push(()=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh())return;const c=(r.top+r.height/2-vh()/2)/vh();im.style.transform=`translate3d(0,${c*-7}%,0) scale(1.14)`}));
+  // faixa de tecnologias que corre de lado
+  $$(".band p").forEach(row=>moScroll.push(()=>{const r=row.getBoundingClientRect();if(r.bottom<-200||r.top>vh()+200)return;const p=(vh()-r.top)/(vh()+r.height);row.style.transform=`translate3d(${(+row.dataset.dir)*(p*38-19)}%,0,0)`}));
+  // linha do método cresce com a rolagem
+  const mt=$("#metodo .mt");if(mt)moScroll.push(()=>{const r=mt.getBoundingClientRect();mt.style.setProperty("--mp",clamp((vh()*.75-r.top)/r.height).toFixed(3))});
+  // percurso: a linha se desenha e acende cada marco
+  const tr=$(".trail");if(tr){const path=tr.querySelector("path"),rs=[...tr.querySelectorAll("rect")],ts=[...tr.querySelectorAll("text")],n=rs.length;
+    moScroll.push(()=>{const r=tr.getBoundingClientRect();const p=clamp((vh()*.95-r.top)/(vh()*.42));path.style.strokeDashoffset=1-p;rs.forEach((el,i)=>{const on=p>=(90+i*820/(n-1)-30)/1000+.02;el.classList.toggle("lit",on);ts.slice(i*3,i*3+3).forEach(t=>t.classList.toggle("lit",on))})})}
+  // frase final
+  const fin=$(".end h2");if(fin){const ws=[...fin.querySelectorAll(".hw")];moScroll.push(()=>{const r=fin.getBoundingClientRect();const p=clamp((vh()*.9-r.top)/(vh()*.4));const k=p*ws.length;ws.forEach((w,i)=>w.style.opacity=clamp(.16+(k-i+1)*.84,.16,1))})}
+  // grade de fundo desliza mais devagar que o conteúdo
+  $$(".sec:nth-of-type(even)").forEach(s=>moScroll.push(()=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh())return;s.style.backgroundPosition=`0 ${(r.top*-.18).toFixed(1)}px`}))}
+
+let moTick=false;function onScroll(){if(moTick)return;moTick=true;requestAnimationFrame(()=>{moTick=false;moScroll.forEach(f=>f())})}
+if(MO){addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll)}
+
+/* abertura: o "A" do favicon se desenha, conta até 100 e a cortina abre */
+function intro(){if(!MO||sessionStorage.getItem("introVisto"))return;sessionStorage.setItem("introVisto","1");const de=document.documentElement;de.classList.add("intro");
+  const o=document.createElement("div");o.id="intro";o.setAttribute("aria-hidden","true");
+  o.innerHTML=`<i class="ct"></i><i class="cb"></i><div class="ib"><svg viewBox="0 0 64 64" width="112" height="112"><path class="s" pathLength="1" d="M18 47 L32 16 L46 47"/><path class="x" pathLength="1" d="M24.5 36 H39.5"/><circle class="n0" cx="32" cy="16" r="6"/><circle class="n1" cx="18" cy="47" r="4"/><circle class="n2" cx="46" cy="47" r="4"/></svg><p><b id="ipc">0</b>% <span>montando a arquitetura</span></p><div class="ibar"><i></i></div></div>`;
+  document.body.append(o);const pc=o.querySelector("#ipc"),t0=performance.now(),D=1150;let done=false;
+  const step=now=>{if(done)return;const p=clamp((now-t0)/D);pc.textContent=Math.round(100*(1-Math.pow(1-p,3)));o.style.setProperty("--p",p);p<1?requestAnimationFrame(step):finish()};
+  const finish=()=>{if(done)return;done=true;o.classList.add("out");setTimeout(()=>{de.classList.remove("intro");dispatchEvent(new Event("intro:done"))},380);setTimeout(()=>o.remove(),1300)};
+  ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,finish,{once:true,passive:true}));requestAnimationFrame(step)}
+
+/* cada troca de página refaz as animações */
+{const base=render;render=function(){base();motion()}}
+intro();motion();
 
 </script></body></html>

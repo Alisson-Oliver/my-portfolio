@@ -239,7 +239,7 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 .mo .hero h1 .wd>span{transition-delay:calc(var(--i)*55ms + 60ms)}
 /* blocos em cascata */
 .mo .rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .7s ease calc(var(--d,0)*60ms),transform .9s var(--ez) calc(var(--d,0)*60ms)}
-.mo .now,.mo .now .wd>span{transition:none!important}
+.mo .mo-now,.mo .mo-now .wd>span{transition:none!important}
 .mo .rv.vis{opacity:1;transform:none}
 /* cortina das imagens */
 .mo .rvc{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.1s var(--ez)}
@@ -272,6 +272,10 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 /* frase final acende palavra por palavra */
 .hw{transition:opacity .25s linear}
 .mo .end h2 .hw{opacity:.22}
+/* método: princípio acende quando a leitura chega */
+.mo #metodo .mr{opacity:calc(.4 + var(--on,1)*.6);transition:opacity .2s linear}
+.mo #metodo .mr h3{color:color-mix(in srgb,var(--ink) calc(var(--on,1)*100%),var(--mute))}
+.mo .nums>div,.mo .pan,.mo .me,.mo #gal .gm,.mo .stage,.mo .end h2,.mo .dh{will-change:translate,scale}
 
 </style></head><body>
 <div class="pgb" aria-hidden="true"></div>
@@ -492,7 +496,7 @@ function show(el){moWait.delete(el);if(el.classList.contains("vis"))return;el.cl
   if(el.classList.contains("rv"))setTimeout(()=>el.classList.remove("rv"),1200+(+el.style.getPropertyValue("--d")||0)*60)}
 
 function motion(){if(!MO)return;moIO&&moIO.disconnect();
-  moIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.bottom<0){if(e.boundingClientRect.top<0)e.target.classList.add("now");show(e.target);moIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  moIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.bottom<0){if(e.boundingClientRect.top<0)e.target.classList.add("mo-now");show(e.target);moIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   moWait.clear();const watch=el=>{moIO.observe(el);moWait.add(el)};
   // títulos: palavras sobem de dentro de uma máscara
   $$("#app h2:not(.end h2), .dh h1").forEach(h=>{splitWords(h);watch(h)});
@@ -519,7 +523,7 @@ function collect(){moScroll=[];const vh=()=>innerHeight;
   // imagens com parallax dentro da moldura
   $$(".ir .cv img, .me img, .ixv img").forEach(im=>moScroll.push(()=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh())return;const c=(r.top+r.height/2-vh()/2)/vh();im.style.transform=`translate3d(0,${c*-7}%,0) scale(1.14)`}));
   // faixa de tecnologias que corre de lado
-  $$(".band p").forEach(row=>moScroll.push(()=>{const r=row.getBoundingClientRect();if(r.bottom<-200||r.top>vh()+200)return;const p=(vh()-r.top)/(vh()+r.height);row.style.transform=`translate3d(${(+row.dataset.dir)*(p*38-19)}%,0,0)`}));
+  $$(".band p").forEach(row=>moScroll.push(()=>{const r=row.getBoundingClientRect();if(r.bottom<-200||r.top>vh()+200)return;const p=(vh()-r.top)/(vh()+r.height);row.style.transform=`translate3d(${(+row.dataset.dir)*(p*38-19)}%,0,0) skewX(var(--sk,0deg))`}));
   // linha do método cresce com a rolagem
   const mt=$("#metodo .mt");if(mt)moScroll.push(()=>{const r=mt.getBoundingClientRect();mt.style.setProperty("--mp",clamp((vh()*.75-r.top)/r.height).toFixed(3))});
   // percurso: a linha se desenha e acende cada marco
@@ -527,10 +531,22 @@ function collect(){moScroll=[];const vh=()=>innerHeight;
     moScroll.push(()=>{const r=tr.getBoundingClientRect();const p=clamp((vh()*.95-r.top)/(vh()*.42));path.style.strokeDashoffset=1-p;rs.forEach((el,i)=>{const on=p>=(90+i*820/(n-1)-30)/1000+.02;el.classList.toggle("lit",on);ts.slice(i*3,i*3+3).forEach(t=>t.classList.toggle("lit",on))})})}
   // frase final
   const fin=$(".end h2");if(fin){const ws=[...fin.querySelectorAll(".hw")];moScroll.push(()=>{const r=fin.getBoundingClientRect();const p=clamp((vh()*.9-r.top)/(vh()*.4));const k=p*ws.length;ws.forEach((w,i)=>w.style.opacity=clamp(.16+(k-i+1)*.84,.16,1))})}
+  // método: cada princípio acende quando a leitura chega nele
+  $$("#metodo .mr").forEach(m=>moScroll.push(()=>{const r=m.getBoundingClientRect();m.style.setProperty("--on",clamp((vh()*.78-r.top)/(r.height*.8)).toFixed(3))}));
+  // números sobem em profundidades diferentes
+  $$(".nums>div").forEach((d,i)=>moScroll.push(()=>{const r=d.getBoundingClientRect();if(r.bottom<0||r.top>vh())return;const c=(r.top+r.height/2-vh()/2)/vh();d.style.translate=`0 ${(c*(18+i*16)).toFixed(1)}px`}));
+  // molduras crescem até o tamanho certo ao entrar
+  $$(".pan, .me, #gal .gm, .stage").forEach(f=>moScroll.push(()=>{const r=f.getBoundingClientRect();if(r.top>vh())return;f.style.scale=(.93+.07*clamp((vh()-r.top)/(vh()*.55))).toFixed(4)}));
+  // frase final cresce enquanto acende
+  const endH=$(".end h2");if(endH)moScroll.push(()=>{const r=endH.getBoundingClientRect();endH.style.scale=(.9+.1*clamp((vh()-r.top)/(vh()*.6))).toFixed(4)});
+  // página de projeto: cabeçalho fica para trás como o hero
+  const dh=$(".dh");if(dh)moScroll.push(()=>{const p=clamp(scrollY/dh.offsetHeight);dh.style.translate=`0 ${(p*90).toFixed(1)}px`;dh.style.opacity=(1-p*.5).toFixed(3)});
+  // faixa entorta com a velocidade da rolagem
+  const band=$$(".band p");if(band.length){let last=scrollY,sk=0;moScroll.push(()=>{const v=scrollY-last;last=scrollY;sk+=(clamp(v*.12,-9,9)-sk)*.25;band.forEach(p=>p.style.setProperty("--sk",sk.toFixed(2)+"deg"));if(Math.abs(sk)>.05)setTimeout(onScroll,16)})}
   // grade de fundo desliza mais devagar que o conteúdo
   $$(".sec:nth-of-type(even)").forEach(s=>moScroll.push(()=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh())return;s.style.backgroundPosition=`0 ${(r.top*-.18).toFixed(1)}px`}))}
 
-let moTick=false;function onScroll(){if(moTick)return;moTick=true;requestAnimationFrame(()=>{moTick=false;moScroll.forEach(f=>f());moWait.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.92){if(r.bottom<0)el.classList.add("now");show(el)}})})}
+let moTick=false;function onScroll(){if(moTick)return;moTick=true;requestAnimationFrame(()=>{moTick=false;moScroll.forEach(f=>f());moWait.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.92){if(r.bottom<0)el.classList.add("mo-now");show(el)}})})}
 if(MO){addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll)}
 
 /* cada troca de página refaz as animações */

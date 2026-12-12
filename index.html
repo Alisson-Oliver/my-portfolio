@@ -447,9 +447,9 @@ const g=$("#grid"),hv=e=>{const r=e.target.closest(".ir");r&&setPrev(r.dataset.i
 /* ---------- router ---------- */
 let view="";
 function render(){clearAll();detailKeys=null;const h=location.hash.slice(1);const m=h.match(/^p-([\w-]+)$/),p=m&&byId(m[1]),app=$("#app");
-if(p){view="p:"+p.id;document.title=p.name+", Alisson Oliveira";$$(".bar nav a").forEach(l=>l.classList.remove("on"));app.innerHTML=detail(p);scrollTo(0,0);runDetail(p);return}
+if(p){view="p:"+p.id;document.title=p.name+", Alisson Oliveira";$$(".bar nav a").forEach(l=>l.classList.remove("on"));app.innerHTML=detail(p);scrollTo({top:0,behavior:"instant"});runDetail(p);return}
 if(view!="home"){view="home";document.title="Alisson Oliveira, desenvolvedor full stack";app.innerHTML=home();runHome()}
-const t=h&&document.getElementById(h);if(t)t.scrollIntoView({behavior:"auto"});else scrollTo(0,0)}
+const t=h&&document.getElementById(h);if(t)t.scrollIntoView({behavior:"instant"});else scrollTo({top:0,behavior:"instant"})}
 function route(){const h=location.hash.slice(1),toDetail=/^p-/.test(h);if(view=="home"&&!toDetail){const t=h&&document.getElementById(h);t?t.scrollIntoView({behavior:reduce?"auto":"smooth"}):scrollTo({top:0,behavior:reduce?"auto":"smooth"});return}
 document.startViewTransition&&!reduce?document.startViewTransition(render):render()}
 addEventListener("hashchange",route);addEventListener("keydown",e=>detailKeys&&detailKeys(e));

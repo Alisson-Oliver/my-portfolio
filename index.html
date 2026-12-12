@@ -253,6 +253,24 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 p,.lead,.sub{text-wrap:pretty}
 h3{text-wrap:balance}
 
+/* celular: espaçamentos e alinhamentos */
+@media (max-width:720px){
+  .nums{padding:24px 22px;gap:0}
+  .nums>div,.nums>div:first-child{padding:0}
+  .nums>div+div{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+  .techs{text-align:left}
+  .techs p{justify-content:flex-start;gap:8px 22px}
+  .end .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .end .cta .pr{grid-column:1/-1}
+  .end .cta .btn{justify-content:center}
+  .lay .chips{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:768px),(pointer:coarse){
+  .kb kbd{display:none}
+  .kb{width:44px;padding:0;justify-content:center}
+  footer .w>span:last-child,.hint{display:none}
+}
+
 /* ---- motion (só com html.mo, ou seja, sem "reduzir movimento") ---- */
 :root{--ez:cubic-bezier(.2,.75,.15,1)}
 /* palavras dos títulos sobem de dentro de uma máscara */

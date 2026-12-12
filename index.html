@@ -3,8 +3,8 @@
 <meta name="claude:search" content="Portfólio técnico de desenvolvedor full stack, com tema escuro e claro. A página inicial tem um rastreio animado do caminho de um pedido em sistemas reais e uma grade de projetos com miniaturas da arquitetura, filtro por tecnologia e busca por teclado. Cada projeto abre uma página com diagrama de arquitetura interativo, passo a passo do fluxo, decisões técnicas e stack por camada.">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07090d;--p1:#0c1118;--p2:#111823;--line:#1e2836;--line2:#33435a;--ink:#e9eef5;--mute:#93a1b6;--brand:#ffa53d;--brand-h:#ffbe73;--brand-ink:#1c1000;--bt:#ffa53d;--ok:#3ddc97;--info:#5cc8ff;--dot:147,161,182;--glow:rgba(255,165,61,.4);--sh:0 40px 80px -40px rgba(0,0,0,.8);--ui:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
-:root[data-theme=light]{--bg:#f3f4f7;--p1:#fff;--p2:#eceff4;--line:#d9dee7;--line2:#aab5c5;--ink:#0d1420;--mute:#4f5b6e;--bt:#a04a00;--ok:#0a7448;--info:#0a5fa3;--dot:80,95,115;--glow:rgba(217,106,0,.3);--sh:0 30px 60px -34px rgba(13,20,32,.35);color-scheme:light}
+:root{--bg:#07090d;--p1:#0c1118;--p2:#111823;--line:#1e2836;--line2:#33435a;--ink:#e9eef5;--mute:#93a1b6;--brand:#7c3aed;--brand-h:#8b5cf6;--brand-ink:#fff;--bt:#b69cff;--ok:#3ddc97;--info:#5cc8ff;--dot:147,161,182;--glow:rgba(0,0,0,.55);--sh:0 40px 80px -40px rgba(0,0,0,.8);--ui:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Consolas,monospace;color-scheme:dark}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}button{font:inherit;color:inherit;cursor:pointer}
@@ -204,7 +204,7 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 @keyframes nd{to{stroke-dashoffset:0}}
 .tp{position:relative}
 .sec{position:relative;overflow:clip}.sec>.w{position:relative}
-.sec:nth-of-type(even){background-image:linear-gradient(rgba(var(--dot),.06) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--dot),.06) 1px,transparent 1px);background-size:56px 56px}
+.sec:nth-of-type(even){background:#0a0d13}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,48px)}.nums>div{display:grid;gap:6px;padding:4px 32px;border-left:1px solid var(--line)}.nums>div:first-child{padding-left:0;border-left:0}
 .nums{background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:30px 0}.nums>div{padding:4px 32px}.nums>div:first-child{padding-left:32px}.nums b{font:600 clamp(46px,5vw,70px)/1 var(--mono);letter-spacing:-.04em;color:var(--cy)}.nums span{font:700 12px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.nums .lnk{justify-self:start;font-size:15px}
 .techs{margin-top:clamp(44px,6vw,80px);text-align:center}.techs h3{font-size:clamp(18px,1.6vw,22px);font-weight:700;color:#c3cad8}.techs p{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:22px}.techs span{font-size:clamp(19px,1.9vw,26px);font-weight:800;letter-spacing:-.03em;color:var(--mute);opacity:.8}
@@ -249,6 +249,10 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
   .skip,.br{min-height:44px;display:inline-flex;align-items:center}
 }
 
+/* quebras de linha */
+p,.lead,.sub{text-wrap:pretty}
+h3{text-wrap:balance}
+
 /* ---- motion (só com html.mo, ou seja, sem "reduzir movimento") ---- */
 :root{--ez:cubic-bezier(.2,.75,.15,1)}
 /* palavras dos títulos sobem de dentro de uma máscara */
@@ -264,7 +268,6 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 .mo .rvc{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.1s var(--ez)}
 .mo .rvc.vis{clip-path:inset(0 0 0 0 round 18px)}
 .mo .ir .cv,.mo .me,.mo .ixv{overflow:hidden}
-.mo .ir .cv img,.mo .me img,.mo .ixv img{will-change:transform}
 /* abertura do hero */
 .mo .hero .ey,.mo .hero .lead,.mo .hero .soc,.mo .hero .cta{opacity:0;transform:translate3d(0,22px,0);transition:opacity .7s ease,transform .9s var(--ez)}
 .mo .hero.go .ey{transition-delay:0s}.mo .hero.go .lead{transition-delay:.45s}.mo .hero.go .soc{transition-delay:.55s}.mo .hero.go .cta{transition-delay:.65s}
@@ -272,7 +275,6 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 .mo .hero .tpw{opacity:0;transform:translate3d(0,60px,0) scale(.96);clip-path:inset(0 0 100% 0 round 22px);transition:opacity .6s ease .25s,transform 1.1s var(--ez) .25s,clip-path 1.1s var(--ez) .25s}
 .mo .hero.go .tpw{opacity:1;transform:none;clip-path:inset(-40px -40px -80px -40px round 22px)}
 .mo .hero canvas{opacity:0;transition:opacity 1.2s ease .2s}.mo .hero.go canvas{opacity:1}
-.mo .hero .w>.in,.mo .hero .tp,.mo .hero canvas{will-change:transform}
 /* faixa de tecnologias que corre com a rolagem */
 .band{overflow:hidden;padding:clamp(28px,5vw,64px) 0;border-block:1px solid var(--line);display:grid;gap:6px;background:var(--bg)}
 .band p{display:flex;gap:.55em;white-space:nowrap;font:800 clamp(44px,8vw,128px)/1 var(--ui);letter-spacing:-.04em;width:max-content;margin-left:-10%}
@@ -280,7 +282,6 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 .band span:after{content:"/";margin-left:.55em;-webkit-text-stroke:0;color:var(--line2);font-weight:300}
 .band span.f{color:var(--brand-h);-webkit-text-stroke:0}
 .band span.g{color:var(--cy);-webkit-text-stroke:0}
-.mo .band p{will-change:transform}
 /* método: linha que cresce ao lado dos princípios */
 #metodo .mt{position:relative}
 @media (min-width:1100px){.mo #metodo .mt:before{content:"";position:absolute;left:-28px;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(var(--brand-h),var(--cy));transform-origin:top;transform:scaleY(var(--mp,0))}}
@@ -294,7 +295,6 @@ h1,h2{font-weight:800;letter-spacing:-.035em}h2{font-size:clamp(30px,3.3vw,46px)
 /* método: princípio acende quando a leitura chega */
 .mo #metodo .mr{opacity:calc(.8 + var(--on,1)*.2);transition:opacity .2s linear}
 .mo #metodo .mr h3{color:color-mix(in srgb,var(--ink) calc(var(--on,1)*100%),var(--mute))}
-.mo .nums>div,.mo .pan,.mo .me,.mo #gal .gm,.mo .stage,.mo .end h2,.mo .dh{will-change:translate,scale}
 
 </style></head><body>
 <div class="pgb" aria-hidden="true"></div>
@@ -562,8 +562,7 @@ function collect(){moScroll=[];const vh=()=>innerHeight;
   const dh=$(".dh");if(dh)moScroll.push(()=>{const p=clamp(scrollY/dh.offsetHeight);dh.style.translate=`0 ${(p*90).toFixed(1)}px`;dh.style.opacity=(1-p*.5).toFixed(3)});
   // faixa entorta com a velocidade da rolagem
   const band=$$(".band p");if(band.length){let last=scrollY,sk=0;moScroll.push(()=>{const v=scrollY-last;last=scrollY;sk+=(clamp(v*.12,-9,9)-sk)*.25;band.forEach(p=>p.style.setProperty("--sk",sk.toFixed(2)+"deg"));if(Math.abs(sk)>.05)setTimeout(onScroll,16)})}
-  // grade de fundo desliza mais devagar que o conteúdo
-  $$(".sec:nth-of-type(even)").forEach(s=>moScroll.push(()=>{const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh())return;s.style.backgroundPosition=`0 ${(r.top*-.18).toFixed(1)}px`}))}
+}
 
 let moTick=false;function onScroll(){if(moTick)return;moTick=true;requestAnimationFrame(()=>{moTick=false;moScroll.forEach(f=>f());moWait.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.92){if(r.bottom<0)el.classList.add("mo-now");show(el)}})})}
 if(MO){addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll)}

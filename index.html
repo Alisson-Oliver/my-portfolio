@@ -173,9 +173,9 @@ dialog::backdrop{background:rgba(4,6,10,.6);backdrop-filter:blur(4px)}
 .gm{margin-top:26px;background:var(--p1);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
 .gi{display:block;width:100%;padding:0;border:0;background:var(--p2);cursor:zoom-in}.gi img{display:block;width:100%;max-height:78vh;object-fit:contain}
 .gt{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:3px}.gt button{flex:none;width:132px;aspect-ratio:16/10;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--p2);opacity:.55;transition:opacity .15s,border-color .15s}.gt button:hover{opacity:.85}.gt button.on{opacity:1;border-color:var(--brand)}.gt img{width:100%;height:100%;object-fit:cover;display:block}
-.ga{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
-.dz{position:relative;flex:1;min-width:240px;display:grid;gap:4px;padding:22px;border:1.5px dashed var(--line2);border-radius:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}.dz span{font-weight:400;color:var(--mute);font-size:15px}.dz:hover,.dz.ov,.dz:focus-within{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 7%,transparent)}
-.dz input{position:absolute;opacity:0;width:1px;height:1px}
+
+
+
 #lb{width:min(1500px,96vw);margin-top:4vh;background:none;border:0;box-shadow:none;cursor:zoom-out}#lb img{display:block;width:100%;max-height:90vh;object-fit:contain;border-radius:10px}
 @media (max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .w,.stage,.two,.end .w,.ovg{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.kb span{display:none}}
 @media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.mr,.dr{grid-template-columns:minmax(0,1fr)}.bar nav{order:3;width:100%;gap:4px 20px}.bar{padding-top:6px}.subnav{top:0;position:static}.rail li{grid-template-columns:22px minmax(0,1fr) 28px}.rail span{display:none}.stk>div{grid-template-columns:minmax(0,1fr)}.ev a{grid-template-columns:minmax(0,1fr)}.ev i{display:none}.tpb{min-height:0}.pn{grid-template-columns:1fr}.pn a+a{border-left:0;border-top:1px solid var(--line);padding-left:0;text-align:left}html{scroll-padding-top:20px}.top{position:static}}
@@ -456,9 +456,7 @@ const draw=()=>{if(!c.isConnected)return;x.clearRect(0,0,w,h);for(const p of pts
 for(let i=0;i<pts.length;i++){const a=pts[i];for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.strokeStyle=`rgba(${a.c},${(1-d/150)*.24})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}x.fillStyle=`rgba(${a.c},.85)`;x.beginPath();x.arc(a.x,a.y,1.8,0,7);x.fill()}
 if(!reduce)raf=requestAnimationFrame(draw)};
 size();addEventListener("resize",()=>{if(c.isConnected){size();reduce&&draw()}});draw()}
-function runMe(){const el=$("#me");if(!el)return;const d=()=>{const s=(SH._me||[])[0];el.innerHTML=`<input type="file" accept="image/*" aria-label="Adicionar foto">${s?`<img src="${s.u}" alt="Foto de Alisson Oliveira">`:`<span>Adicionar foto</span>`}`;$("input",el).onchange=e=>{const f=e.target.files[0];if(!f)return;SH._me=[{b:f,u:URL.createObjectURL(f)}];shSave("_me");d()}};d()}
 /* ---------- detail behaviour ---------- */
-let detailKeys=null;
 function runDetail(p){let step=0,sel=null,playing=false,tm=null;const dv=$("#dgv"),sn=$("#sn"),pl=$("#plb"),pv=$("#pvb"),nx=$("#nxb"),insp=$("#insp"),sl=$$("#sl li"),pg=$("#pg");const N=p.flow.length;
 const name=id=>p.nodes.find(n=>n[0]==id)[3];
 const draw=()=>{const cur=p.flow[step][0],s=sel||cur;dv.innerHTML=diagram(p,step,s);sn.textContent=`${step+1} de ${N}`;pg.style.width=((step+1)/N*100)+"%";sl.forEach((li,k)=>{li.className=k==step?"on":k<step?"dn":"";$("button",li).setAttribute("aria-current",k==step?"step":"false")});
@@ -478,7 +476,7 @@ links.forEach(a=>a.onclick=ev=>{ev.preventDefault();document.getElementById(a.ge
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("s");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("s"),2000)}
 async function copyMail(){try{await navigator.clipboard.writeText(MAIL);toast("E-mail copiado")}catch{toast(MAIL)}}
 function applyFilter(t){filter=t;const run=()=>{$$(".fb").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==t));$$("#grid .ir").forEach(c=>c.classList.toggle("off",!!t&&!uses(byId(c.dataset.id),t)));const a=$("#grid .ir.act");if(!a||a.classList.contains("off")){const f=$("#grid .ir:not(.off)");f&&setPrev(f.dataset.id)}};document.startViewTransition&&!reduce?document.startViewTransition(run):run()}
-function runHome(){heroTrace();heroCanvas();runMe();const nl=$$(".bar nav a"),nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(l=>l.classList.toggle("on",l.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});$$("#app>section[id]").forEach(s=>nio.observe(s));$("#cp").onclick=copyMail;$$(".fb").forEach(b=>b.onclick=()=>applyFilter(b.dataset.f));
+function runHome(){heroTrace();heroCanvas();const nl=$$(".bar nav a"),nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nl.forEach(l=>l.classList.toggle("on",l.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});$$("#app>section[id]").forEach(s=>nio.observe(s));$("#cp").onclick=copyMail;$$(".fb").forEach(b=>b.onclick=()=>applyFilter(b.dataset.f));
 $$(".tb").forEach(b=>b.onclick=()=>{applyFilter(b.dataset.t);$("#sistemas").scrollIntoView({behavior:reduce?"auto":"smooth"})});
 const g=$("#grid"),hv=e=>{const r=e.target.closest(".ir");r&&setPrev(r.dataset.id)};g.addEventListener("pointerover",hv);g.addEventListener("focusin",hv);const f=$("#grid .ir:not(.off)");f&&setPrev(f.dataset.id)}
 /* ---------- router ---------- */
@@ -503,19 +501,12 @@ ki.onkeydown=e=>{if(e.key=="ArrowDown"){e.preventDefault();kSel=(kSel+1)%kItems.
 kp.onclick=e=>{if(e.target==kp)kp.close()};
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=="k"){e.preventDefault();kp.open?kp.close():kOpen()}else if(e.key=="/"&&!kp.open&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();kOpen()}});
 /* ---------- screenshots: kept in this browser only (IndexedDB) ---------- */
-const SH={};let db=null;
-function dbOpen(){return new Promise(r=>{try{const q=indexedDB.open("pf",1);q.onupgradeneeded=()=>q.result.createObjectStore("s");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}})}
-async function shLoad(){db=await dbOpen();if(!db)return;await new Promise(r=>{try{const c=db.transaction("s").objectStore("s").openCursor();c.onsuccess=()=>{const k=c.result;if(!k)return r();SH[k.key]=k.value.map(b=>({b,u:URL.createObjectURL(b)}));k.continue()};c.onerror=()=>r()}catch{r()}})}
-const shSave=id=>{try{db&&db.transaction("s","readwrite").objectStore("s").put(SH[id].map(s=>s.b),id)}catch{}};
-function setPrev(id){const p=byId(id),el=$("#ixp");if(!el||!p)return;$$("#grid .ir").forEach(r=>r.classList.toggle("act",r.dataset.id==id));if(el.dataset.id==id)return;el.dataset.id=id;const s=(p.img||[]).length?{u:p.img[0]}:(SH[id]||[])[0];el.innerHTML=`<div class="ixb"><span>${p.kind}</span><span>${p.ctx}</span></div><div class="ixv">${s?`<img src="${s.u}" alt="">`:mini(p,true)}</div><div class="ixf"><b>${p.name}</b><span>${p.nodes.length} componentes, ${p.flow.length} passos, ${p.dec.length} decisões</span></div>`}
-function runGal(p){const el=$("#gal");let k=0;const draw=()=>{const fx=(p.img||[]).map(u=>({u,fx:1})),a=[...fx,...(SH[p.id]||[])];k=Math.min(k,Math.max(0,a.length-1));
-el.innerHTML=(a.length?`<div class="gm"><div class="ixb"><span>${esc(p.imgNote||p.name)}</span><span>${k+1} de ${a.length}</span></div><button type="button" class="gi" aria-label="Ampliar tela ${k+1}"><img src="${a[k].u}" alt="Tela ${k+1} de ${esc(p.name)}"></button></div>${a.length>1?`<div class="gt">${a.map((s,i)=>`<button type="button" class="${i==k?"on":""}" data-i="${i}" aria-label="Ver tela ${i+1}"><img src="${s.u}" alt=""></button>`).join("")}</div>`:""}`:"")+`<div class="ga"><label class="dz"><input type="file" accept="image/*" multiple>${a.length?"Adicionar mais telas":"Adicionar telas deste sistema"}<span>Arraste as imagens para cá ou clique para escolher. Nesta proposta elas ficam só no seu navegador.</span></label>${a[k]&&!a[k].fx?`<button type="button" class="btn" id="grm">Remover esta tela</button>`:""}</div>`;
-const add=fs=>{const im=[...fs].filter(f=>f.type.startsWith("image/"));if(!im.length)return;(SH[p.id]=SH[p.id]||[]).push(...im.map(b=>({b,u:URL.createObjectURL(b)})));k=fx.length+SH[p.id].length-im.length;shSave(p.id);draw();toast(im.length>1?im.length+" telas adicionadas":"Tela adicionada")};
-$("input",el).onchange=e=>add(e.target.files);const dz=$(".dz",el);dz.ondragover=e=>{e.preventDefault();dz.classList.add("ov")};dz.ondragleave=()=>dz.classList.remove("ov");dz.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files)};
-$$(".gt button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});const gi=$(".gi",el);if(gi)gi.onclick=()=>{$("#lbi").src=a[k].u;$("#lb").showModal()};
-const rm=$("#grm");if(rm)rm.onclick=()=>{const j=k-fx.length;URL.revokeObjectURL(a[k].u);SH[p.id].splice(j,1);shSave(p.id);draw();toast("Tela removida")}};draw()}
+function setPrev(id){const p=byId(id),el=$("#ixp");if(!el||!p)return;$$("#grid .ir").forEach(r=>r.classList.toggle("act",r.dataset.id==id));if(el.dataset.id==id)return;el.dataset.id=id;const s=(p.img||[]).length?{u:p.img[0]}:null;el.innerHTML=`<div class="ixb"><span>${p.kind}</span><span>${p.ctx}</span></div><div class="ixv">${s?`<img src="${s.u}" alt="">`:mini(p,true)}</div><div class="ixf"><b>${p.name}</b><span>${p.nodes.length} componentes, ${p.flow.length} passos, ${p.dec.length} decisões</span></div>`}
+function runGal(p){const el=$("#gal");let k=0;const draw=()=>{const fx=(p.img||[]).map(u=>({u,fx:1})),a=fx;k=Math.min(k,Math.max(0,a.length-1));
+el.innerHTML=(a.length?`<div class="gm"><div class="ixb"><span>${esc(p.imgNote||p.name)}</span><span>${k+1} de ${a.length}</span></div><button type="button" class="gi" aria-label="Ampliar tela ${k+1}"><img src="${a[k].u}" alt="Tela ${k+1} de ${esc(p.name)}"></button></div>${a.length>1?`<div class="gt">${a.map((s,i)=>`<button type="button" class="${i==k?"on":""}" data-i="${i}" aria-label="Ver tela ${i+1}"><img src="${s.u}" alt=""></button>`).join("")}</div>`:""}`:"");
+$$(".gt button",el).forEach(b=>b.onclick=()=>{k=+b.dataset.i;draw()});const gi=$(".gi",el);if(gi)gi.onclick=()=>{$("#lbi").src=a[k].u;$("#lb").showModal()};};draw()}
 $("#lb").onclick=()=>$("#lb").close();
-render();shLoad().then(()=>{if(Object.keys(SH).length){view="";render()}});
+render();
 
 /* ---------- motion: abertura, revelações e parallax ---------- */
 const MO=!reduce;if(MO)document.documentElement.classList.add("mo");

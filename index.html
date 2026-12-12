@@ -355,7 +355,7 @@ stack:["Electron","React 19","TypeScript","Vite","Vitest","Playwright"]},
 {id:"pontu",name:"Pontu",kind:"App de bandeja",ctx:"Projeto pessoal, 2026",code:"Privado",
 img:["img/pontu-hoje.jpg"],imgNote:"Protótipo das telas",
 tag:"App de bandeja para Windows que controla o ponto e a meta do banco de horas.",
-ov:["App de bandeja para Windows que pergunta a hora de chegada, calcula a saída prevista, avisa a hora de bater o ponto e mostra quanto falta para zerar a meta de compensação de horas.","Tem cartão do dia com correção na própria linha, alertas da CLT, calendário com feriados da cidade, calculadora de extra, relatórios em PDF e Excel e backup. Toda alteração mostra confirmação com opção de desfazer."],
+ov:["App de bandeja para Windows que pergunta a hora de chegada, calcula a saída prevista, avisa a hora de bater o ponto e mostra quanto falta para zerar a meta de compensação de horas.","Tem cartão do dia com correção na própria linha, alertas da CLT, calendário com feriados da cidade, calculadora de extra, relatórios em PDF e Excel e backup."],
 nodes:[["win",0,0.4,"Windows","ligar, desbloquear, log"],["main",1,0.4,"Processo principal","Electron, bandeja"],["reg",1,1.6,"Motor de regras","jornada, CLT e extra"],["ui",0,1.6,"Interface","React 19"],["av",2,0.4,"Aviso de saída","por cima de tudo"],["api",2,1.6,"Feriados","BrasilAPI e IBGE"]],
 edges:[["win","main"],["main","reg"],["reg","ui"],["main","av"],["reg","api"]],
 flow:[["win","Você liga ou desbloqueia o computador."],["main","O app pergunta a chegada e sugere a hora pelo log do Windows."],["reg","O motor de regras calcula almoço, saída e extra, com os feriados da sua cidade."],["ui","A tela Hoje mostra o cartão do dia e quanto falta para zerar a meta."],["av","Dez minutos antes da saída, um aviso aparece por cima de qualquer programa."]],
@@ -378,7 +378,7 @@ flow:[["cli","A pessoa preenche o cadastro."],["api","O Express valida, gera o h
 dec:[["Páginas renderizadas no servidor","EJS entrega a página pronta, sem um front separado."],["Cadastro verificado","Só conta confirmada por e-mail acessa os cursos."],["Senhas com bcrypt","A senha nunca é guardada em texto."]],
 stack:["Node.js","Express","EJS","PostgreSQL","Sequelize","Cloudinary"]}
 ];
-const HERO={cifra:["NOVO","compra parcelada no cartão","Salvo no aparelho e sincronizado com criptografia"],truckinho:["VENDA","2 marmitas e 1 café","Venda registrada, estoque baixado e auditada"],otto:["PEDIDO","rodar os testes de autenticação","Permitido na ilha e gravado na auditoria"]};
+const HERO={cifra:["NOVO","compra parcelada no cartão","Salvo no aparelho e sincronizado com criptografia"],truckinho:["VENDA","2 marmitas e 1 café","Venda registrada e auditada, estoque baixado"],otto:["PEDIDO","rodar os testes de autenticação","Permitido na ilha e gravado na auditoria"]};
 const MAIL="alisson.oliver.dev@gmail.com",GH="https://github.com/Alisson-Oliver",LI="https://www.linkedin.com/in/alisson-oliver/";
 const CAREER=[["09/2026 até hoje","Desenvolvedor","Kempetro Engenharia"],["09/2025 a 09/2026","Estagiário de desenvolvimento","Kempetro Engenharia"],["03/2025 a 09/2025","Estagiário","Compass UOL"],["Válida até 2028","AWS Certified Cloud Practitioner","Certificação AWS"],["2023 a 2027","Graduação","UNIFACS"]];
 const PRIN=[
